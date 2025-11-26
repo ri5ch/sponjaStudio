@@ -66,3 +66,17 @@ export async function actualizarBarberia({
     throw error;
   }
 }
+
+// ahora vamos a hacer una consuta para obrtene rel hoarurio:
+
+export async function obtenerHorarioBarberia() {
+  try {
+    const sql = `SELECT horario_apertura, horario_cierre FROM barberia LIMIT 1`;//ya que solo tenemos la barberia de pablo no vamos a crear mas ya que es personal pero podriamos añadirlsa
+    const [result]= await pool.query(sql);
+    return result[0];
+  } catch (error) {
+    console.error('error al seleccionar horario de la barberia',error);
+    throw error;
+  }
+
+}
